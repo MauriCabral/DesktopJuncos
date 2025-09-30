@@ -1,4 +1,5 @@
-﻿using Juncos.Models;
+﻿using Juncos.Dto;
+using Juncos.Models;
 using Juncos.Services;
 using System;
 using System.Collections.Generic;
@@ -28,14 +29,14 @@ namespace Juncos.Controllers
             return _articleService.getAllArticles(code, description);
         }
 
-        public Article ArticleSearch(int articleID)
+        public ArticleDto articleSearch(int articleID)
         {
-            return _articleService.ArticleSearch(articleID);
+            return _articleService.articleSearch(articleID);
         }
 
-        public void DeleteArticle(int articleId)
+        public int deleteArticle(int articleId)
         {
-            _articleService.DeleteArticle(articleId);
+            return _articleService.deleteArticle(articleId);
         }
     }
 }

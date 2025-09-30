@@ -1,4 +1,5 @@
-﻿using Juncos.Models;
+﻿using Juncos.Dto;
+using Juncos.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -10,9 +11,9 @@ namespace Juncos.Services
 {
     public interface IArticleService
     {
-        Article ArticleSearch(int articleID);
+        ArticleDto articleSearch(int articleID);
         int createdArticle(Article oArticle);
-        void DeleteArticle(int articleID);
+        int deleteArticle(int articleID);
         DataSet getAllArticles(string code, string description);
     }
 }

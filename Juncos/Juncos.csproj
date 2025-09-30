@@ -51,6 +51,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controllers\ArticleController.cs" />
+    <Compile Include="Controllers\ComboController.cs" />
+    <Compile Include="Dto\ArticleDto.cs" />
+    <Compile Include="Dto\SupplierDto.cs" />
+    <Compile Include="Respositories\ComboRepository.cs" />
+    <Compile Include="Controllers\SupplierController.cs" />
     <Compile Include="Controllers\UserController.cs" />
     <Compile Include="Data\DataBase.cs" />
     <Compile Include="JuncosDataSet.Designer.cs">
@@ -60,12 +65,16 @@
     </Compile>
     <Compile Include="Models\Article.cs" />
     <Compile Include="Models\Session.cs" />
+    <Compile Include="Models\Supplier.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Respositories\ArticleRepository.cs" />
+    <Compile Include="Respositories\SupplierRepository.cs" />
     <Compile Include="Respositories\UserRepository.cs" />
     <Compile Include="Services\IArticleService.cs" />
+    <Compile Include="Services\ISupplierService.cs" />
     <Compile Include="Services\ServiceImplementation\ArticleServiceImpl.cs" />
     <Compile Include="Services\IUserService.cs" />
+    <Compile Include="Services\ServiceImplementation\SupplierServiceImpl.cs" />
     <Compile Include="Services\ServiceImplementation\UserServiceImpl.cs" />
     <Compile Include="Views\frmArticle.cs">
       <SubType>Form</SubType>

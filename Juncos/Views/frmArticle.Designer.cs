@@ -33,8 +33,11 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.gbNew = new System.Windows.Forms.GroupBox();
+            this.txtUserCreated = new System.Windows.Forms.TextBox();
+            this.lblUserCreated = new System.Windows.Forms.Label();
+            this.lblDateCreated = new System.Windows.Forms.Label();
             this.cboSupplier = new System.Windows.Forms.ComboBox();
-            this.btnNewSearch = new System.Windows.Forms.Button();
+            this.btnSupplierSearch = new System.Windows.Forms.Button();
             this.chkActive = new System.Windows.Forms.CheckBox();
             this.label8 = new System.Windows.Forms.Label();
             this.txtNewPrice = new System.Windows.Forms.TextBox();
@@ -60,6 +63,7 @@
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnNew = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.txtDateCreated = new System.Windows.Forms.TextBox();
             this.panel2.SuspendLayout();
             this.gbNew.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvArticles)).BeginInit();
@@ -93,8 +97,12 @@
             // 
             // gbNew
             // 
+            this.gbNew.Controls.Add(this.txtDateCreated);
+            this.gbNew.Controls.Add(this.txtUserCreated);
+            this.gbNew.Controls.Add(this.lblUserCreated);
+            this.gbNew.Controls.Add(this.lblDateCreated);
             this.gbNew.Controls.Add(this.cboSupplier);
-            this.gbNew.Controls.Add(this.btnNewSearch);
+            this.gbNew.Controls.Add(this.btnSupplierSearch);
             this.gbNew.Controls.Add(this.chkActive);
             this.gbNew.Controls.Add(this.label8);
             this.gbNew.Controls.Add(this.txtNewPrice);
@@ -114,36 +122,67 @@
             this.gbNew.TabStop = false;
             this.gbNew.Text = "Nuevo";
             // 
+            // txtUserCreated
+            // 
+            this.txtUserCreated.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.txtUserCreated.Location = new System.Drawing.Point(308, 371);
+            this.txtUserCreated.Name = "txtUserCreated";
+            this.txtUserCreated.Size = new System.Drawing.Size(172, 24);
+            this.txtUserCreated.TabIndex = 22;
+            // 
+            // lblUserCreated
+            // 
+            this.lblUserCreated.AutoSize = true;
+            this.lblUserCreated.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lblUserCreated.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.lblUserCreated.Location = new System.Drawing.Point(305, 351);
+            this.lblUserCreated.Name = "lblUserCreated";
+            this.lblUserCreated.Size = new System.Drawing.Size(124, 18);
+            this.lblUserCreated.TabIndex = 21;
+            this.lblUserCreated.Text = "Usuario Creación";
+            // 
+            // lblDateCreated
+            // 
+            this.lblDateCreated.AutoSize = true;
+            this.lblDateCreated.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lblDateCreated.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.lblDateCreated.Location = new System.Drawing.Point(305, 398);
+            this.lblDateCreated.Name = "lblDateCreated";
+            this.lblDateCreated.Size = new System.Drawing.Size(113, 18);
+            this.lblDateCreated.TabIndex = 20;
+            this.lblDateCreated.Text = "Fecha Creación";
+            // 
             // cboSupplier
             // 
-            this.cboSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.cboSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.cboSupplier.FormattingEnabled = true;
             this.cboSupplier.Location = new System.Drawing.Point(12, 126);
             this.cboSupplier.Name = "cboSupplier";
             this.cboSupplier.Size = new System.Drawing.Size(250, 24);
             this.cboSupplier.TabIndex = 18;
             // 
-            // btnNewSearch
+            // btnSupplierSearch
             // 
-            this.btnNewSearch.BackColor = System.Drawing.Color.Transparent;
-            this.btnNewSearch.Cursor = System.Windows.Forms.Cursors.Default;
-            this.btnNewSearch.FlatAppearance.BorderSize = 0;
-            this.btnNewSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNewSearch.Image = ((System.Drawing.Image)(resources.GetObject("btnNewSearch.Image")));
-            this.btnNewSearch.Location = new System.Drawing.Point(263, 117);
-            this.btnNewSearch.Margin = new System.Windows.Forms.Padding(1);
-            this.btnNewSearch.Name = "btnNewSearch";
-            this.btnNewSearch.Size = new System.Drawing.Size(45, 45);
-            this.btnNewSearch.TabIndex = 17;
-            this.toolTip1.SetToolTip(this.btnNewSearch, "Buscar Artículo.");
-            this.btnNewSearch.UseVisualStyleBackColor = false;
+            this.btnSupplierSearch.BackColor = System.Drawing.Color.Transparent;
+            this.btnSupplierSearch.Cursor = System.Windows.Forms.Cursors.Default;
+            this.btnSupplierSearch.FlatAppearance.BorderSize = 0;
+            this.btnSupplierSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSupplierSearch.Image = ((System.Drawing.Image)(resources.GetObject("btnSupplierSearch.Image")));
+            this.btnSupplierSearch.Location = new System.Drawing.Point(266, 113);
+            this.btnSupplierSearch.Margin = new System.Windows.Forms.Padding(1);
+            this.btnSupplierSearch.Name = "btnSupplierSearch";
+            this.btnSupplierSearch.Size = new System.Drawing.Size(45, 45);
+            this.btnSupplierSearch.TabIndex = 17;
+            this.toolTip1.SetToolTip(this.btnSupplierSearch, "Buscar Proveedor.");
+            this.btnSupplierSearch.UseVisualStyleBackColor = false;
+            this.btnSupplierSearch.Click += new System.EventHandler(this.btnSupplierSearch_Click);
             // 
             // chkActive
             // 
             this.chkActive.AutoSize = true;
             this.chkActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.chkActive.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.chkActive.Location = new System.Drawing.Point(371, 209);
+            this.chkActive.Location = new System.Drawing.Point(379, 204);
             this.chkActive.Name = "chkActive";
             this.chkActive.Size = new System.Drawing.Size(74, 22);
             this.chkActive.TabIndex = 16;
@@ -304,7 +343,7 @@
             this.btnSearch.FlatAppearance.BorderSize = 0;
             this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSearch.Image = ((System.Drawing.Image)(resources.GetObject("btnSearch.Image")));
-            this.btnSearch.Location = new System.Drawing.Point(471, 43);
+            this.btnSearch.Location = new System.Drawing.Point(471, 42);
             this.btnSearch.Margin = new System.Windows.Forms.Padding(1);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(45, 45);
@@ -425,6 +464,14 @@
             this.btnNew.UseVisualStyleBackColor = false;
             this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
             // 
+            // txtDateCreated
+            // 
+            this.txtDateCreated.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.txtDateCreated.Location = new System.Drawing.Point(308, 418);
+            this.txtDateCreated.Name = "txtDateCreated";
+            this.txtDateCreated.Size = new System.Drawing.Size(172, 24);
+            this.txtDateCreated.TabIndex = 23;
+            // 
             // frmArticle
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -479,7 +526,11 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox txtNewPrice;
         private System.Windows.Forms.CheckBox chkActive;
-        private System.Windows.Forms.Button btnNewSearch;
+        private System.Windows.Forms.Button btnSupplierSearch;
         private System.Windows.Forms.ComboBox cboSupplier;
+        private System.Windows.Forms.TextBox txtUserCreated;
+        private System.Windows.Forms.Label lblUserCreated;
+        private System.Windows.Forms.Label lblDateCreated;
+        private System.Windows.Forms.TextBox txtDateCreated;
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Juncos.Data;
+using Juncos.Dto;
 using Juncos.Models;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,7 @@ namespace Juncos.Respositories
     public class ArticleRepository
     {
         DataSet dsArticles = new DataSet();
-        public int UpdateArticle(Article oArticle)
+        public int updateArticle(Article oArticle)
         {
             using (SqlConnection conn = Database.GetConnection())
             {
@@ -84,7 +85,7 @@ namespace Juncos.Respositories
             return dsArticles;
         }
 
-        public Article ArticleSearch(int articleID)
+        public ArticleDto articleSearch(int articleID)
         {
             string query = "SELECT ARTICLEID, CODE, DESCRIPTION, SUPPLIERID, COST, PRICE, ACTIVE, CREATEDUSERNAME, CREATEDUSERID, DATECREATED, UPDATEUSERNAME, UPDATEUSERID, DATEUPDATE";
             query += " FROM VARTICLESEARCH WHERE ARTICLEID=@ARTICLEID";
@@ -100,7 +101,7 @@ namespace Juncos.Respositories
                     {
                         if (reader.Read())
                         {
-                            return new Article
+                            return new ArticleDto
                             {
                                 ArticleID = reader.GetInt32(0),
                                 Code = reader.GetString(1),
@@ -109,10 +110,10 @@ namespace Juncos.Respositories
                                 Cost = reader.IsDBNull(4) ? 0 : reader.GetDecimal(4),
                                 Price = reader.IsDBNull(5) ? 0 : reader.GetDecimal(5),
                                 Active = reader.IsDBNull(6) ? false : reader.GetBoolean(6),
-                                //CreatedUserName = reader.IsDBNull(7) ? null : reader.GetString(7),
+                                CreatedUserName = reader.IsDBNull(7) ? null : reader.GetString(7),
                                 CreatedUserID = reader.GetInt32(8),
                                 DateCreated = reader.GetDateTime(9),
-                                //UpdateUserName = reader.IsDBNull(10) ? null : reader.GetString(10),
+                                UpdateUserName = reader.IsDBNull(10) ? null : reader.GetString(10),
                                 UpdateUserID = reader.IsDBNull(11) ? (int?)null : reader.GetInt32(11),
                                 DateUpdated = reader.IsDBNull(12) ? (DateTime?)null : reader.GetDateTime(12)
                             };
@@ -126,7 +127,7 @@ namespace Juncos.Respositories
             }
         }
 
-        public void DeleteArticle(int articleID)
+        public int deleteArticle(int articleID)
         {
             using (SqlConnection conn = Database.GetConnection())
             {
@@ -136,7 +137,15 @@ namespace Juncos.Respositories
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@ARTICLEID", articleID);
 
+                    SqlParameter outputParam = new SqlParameter("@RES", SqlDbType.Int)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+                    cmd.Parameters.Add(outputParam);
+
                     cmd.ExecuteNonQuery();
+
+                    return (int)outputParam.Value;
                 }
             }
         }

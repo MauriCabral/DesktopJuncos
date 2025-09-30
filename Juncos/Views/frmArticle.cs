@@ -1,4 +1,5 @@
 ﻿using Juncos.Controllers;
+using Juncos.Dto;
 using Juncos.Models;
 using System;
 using System.Collections.Generic;
@@ -17,8 +18,11 @@ namespace Juncos.Views
     {
         ArticleController articleController = new ArticleController();
         Article oArticle = new Article();
+        ArticleDto oArticleDto = new ArticleDto();
 
-        bool newO, edit, consult, update;
+        private readonly ComboController _comboController = new ComboController();
+
+        public bool newO, edit, consult, update;
 
         public frmArticle()
         {
@@ -44,8 +48,14 @@ namespace Juncos.Views
 
             startButtons();
             startControls();
+            loadCombo();
             ClearAllControls();
             loadGridViewArticles("", "");
+        }
+
+        private void loadCombo()
+        {
+            _comboController.LoadSuppliersCombo(cboSupplier);
         }
 
         private void ClearAllControls()
@@ -193,6 +203,10 @@ namespace Juncos.Views
         private void startControls()
         {
             chkActive.Visible = true;
+            lblDateCreated.Visible = false;
+            lblUserCreated.Visible = false;
+            txtDateCreated.Visible = false;
+            txtUserCreated.Visible = false;
 
             if (newO || edit)
             {
@@ -207,6 +221,18 @@ namespace Juncos.Views
                 else
                 {
                     chkActive.Visible = true; 
+                }
+                if (edit)
+                {
+                    lblDateCreated.Visible = true;
+                    lblUserCreated.Visible = true;
+                    txtDateCreated.Visible = true;
+                    txtUserCreated.Visible = true;
+
+                    lblDateCreated.Enabled = false;
+                    lblUserCreated.Enabled = false;
+                    txtDateCreated.Enabled = false;
+                    txtUserCreated.Enabled = false;
                 }
             }
             else if (consult)
@@ -230,7 +256,7 @@ namespace Juncos.Views
             if (dgvArticles.SelectedRows.Count > 0 && consult)
             {
                 int articleId = Convert.ToInt32(dgvArticles.SelectedRows[0].Cells["ARTICLEID"].Value);
-                oArticle = articleController.ArticleSearch(articleId);
+                oArticleDto = articleController.articleSearch(articleId);
                 if (oArticle != null)
                 {
                     edit = true;
@@ -246,10 +272,10 @@ namespace Juncos.Views
 
         private void dgvArticles_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && !newO && !edit)
+            if (e.RowIndex >= 0 && !newO) //&& !edit)
             {
                 int articleId = Convert.ToInt32(dgvArticles.Rows[e.RowIndex].Cells["ARTICLEID"].Value);
-                oArticle = articleController.ArticleSearch(articleId);
+                oArticleDto = articleController.articleSearch(articleId);
                 if (oArticle != null)
                 {
                     edit = true;
@@ -283,22 +309,46 @@ namespace Juncos.Views
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
                     int articleId = Convert.ToInt32(dgvArticles.SelectedRows[0].Cells["ARTICLEID"].Value);
-                    articleController.DeleteArticle(articleId);
-                    MessageBox.Show("Artículo eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    ResetForm();
+                    if (articleController.deleteArticle(articleId) == 1)
+                    { 
+                        MessageBox.Show("Artículo eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        ResetForm();
+                    }
                 }
             }
         }
 
+        private void btnSupplierSearch_Click(object sender, EventArgs e)
+        {
+            frmSupplier frmSupplier = new frmSupplier();
+            frmSupplier.consult = true;
+            frmSupplier.fromArticle = true;
+            frmSupplier.MdiParent = this.MdiParent;
+            frmSupplier.FormBorderStyle = FormBorderStyle.None;
+            frmSupplier.Dock = DockStyle.Fill;
+            frmSupplier.FormClosed += (s, args) =>
+            {
+                if (frmSupplier.DialogResult == DialogResult.OK)
+                {
+                    cboSupplier.SelectedValue = frmSupplier.lSupplierID;
+                }
+            };
+
+            frmSupplier.Show();
+        }
+
         private void loadArticleToControls()
         {
-            if (oArticle != null)
+            if (oArticleDto != null) 
             {
-                txtNewCode.Text = oArticle.Code;
-                txtNewDescription.Text = oArticle.Description;
-                txtNewCost.Text = oArticle.Cost.ToString("0.00");
-                txtNewPrice.Text = oArticle.Price.ToString("0.00");
-                chkActive.Checked = oArticle.Active;
+                txtNewCode.Text = oArticleDto.Code;
+                txtNewDescription.Text = oArticleDto.Description;
+                txtNewCost.Text = oArticleDto.Cost.ToString("0.00");
+                txtNewPrice.Text = oArticleDto.Price.ToString("0.00");
+                cboSupplier.SelectedValue = oArticleDto.SupplierID ?? -1;
+                chkActive.Checked = oArticleDto.Active;
+                txtDateCreated.Text = oArticleDto.DateCreated.ToString("dd/MM/yyyy HH:mm");
+                txtUserCreated.Text = oArticleDto.CreatedUserName;
             }
         }
 
@@ -312,6 +362,7 @@ namespace Juncos.Views
                 oArticle.Cost = Decimal.Parse(txtNewCost.Text.Trim());
                 oArticle.Price = Decimal.Parse(txtNewPrice.Text.Trim());
                 oArticle.Active = chkActive.Checked;
+                oArticle.SupplierID = (int)cboSupplier.SelectedValue;
             }
             else if (newO)
             {
@@ -322,6 +373,7 @@ namespace Juncos.Views
                 oArticle.Cost = Decimal.Parse(txtNewCost.Text.Trim());
                 oArticle.Price = Decimal.Parse(txtNewPrice.Text.Trim());
                 oArticle.Active = true;
+                oArticle.SupplierID = (int)cboSupplier.SelectedValue;
                 oArticle.CreatedUserID = Session.CurrentUser.UserID;
             }
         }

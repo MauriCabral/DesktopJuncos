@@ -1,4 +1,5 @@
-﻿using Juncos.Models;
+﻿using Juncos.Dto;
+using Juncos.Models;
 using Juncos.Respositories;
 using System;
 using System.Collections.Generic;
@@ -18,7 +19,7 @@ namespace Juncos.Services
         }
         public int createdArticle(Article oArticle)
         {
-            return _articleRepository.UpdateArticle(oArticle);
+            return _articleRepository.updateArticle(oArticle);
         }
 
         public DataSet getAllArticles(string code, string description)
@@ -27,14 +28,14 @@ namespace Juncos.Services
             return ds;
         }
 
-        public Article ArticleSearch(int articleID)
+        public ArticleDto articleSearch(int articleID)
         {
-            return _articleRepository.ArticleSearch(articleID);
+            return _articleRepository.articleSearch(articleID);
         }
 
-        public void DeleteArticle(int articleID)
+        public int deleteArticle(int articleID)
         {
-            _articleRepository.DeleteArticle(articleID);
+            return _articleRepository.deleteArticle(articleID);
         }
     }
 }
