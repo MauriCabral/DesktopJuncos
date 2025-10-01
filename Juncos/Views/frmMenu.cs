@@ -106,9 +106,9 @@ namespace Juncos.Views
 
             // Título (click para activar) - con efecto hover
             Label lblTitle = new Label();
-            lblTitle.Text = title;
+            lblTitle.Text = title.Trim();
             lblTitle.Location = new Point(8, 8);
-            lblTitle.Size = new Size(MAX_TAB_WIDTH - 30, 16);
+            lblTitle.Size = new Size(MAX_TAB_WIDTH - 28, 16);
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
             lblTitle.Cursor = Cursors.Hand;
             lblTitle.ForeColor = Color.FromArgb(64, 64, 64);
@@ -131,6 +131,7 @@ namespace Juncos.Views
             Button btnCloseTab = new Button();
             btnCloseTab.Text = "×";
             btnCloseTab.Size = new Size(22, 22);
+            btnClose.TextAlign = ContentAlignment.MiddleCenter;
             btnCloseTab.Location = new Point(panel.Width - 25, 5);
             btnCloseTab.BackColor = Color.Transparent;
             btnCloseTab.FlatStyle = FlatStyle.Flat;
@@ -339,6 +340,11 @@ namespace Juncos.Views
                 UpdateTabsVisibility();
                 UpdateTabSizes();
             }
+        }
+
+        private void comprasToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            OpenFormWithTab(new frmPurchase(), "Compras");
         }
     }
 }

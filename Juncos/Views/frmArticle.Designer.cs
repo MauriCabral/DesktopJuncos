@@ -86,10 +86,10 @@
             // 
             this.panel2.AutoScroll = true;
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel2.Controls.Add(this.panel1);
             this.panel2.Controls.Add(this.gbNew);
             this.panel2.Controls.Add(this.dgvArticles);
             this.panel2.Controls.Add(this.groupBox1);
-            this.panel2.Controls.Add(this.panel1);
             this.panel2.Location = new System.Drawing.Point(3, 2);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1043, 543);
@@ -115,9 +115,9 @@
             this.gbNew.Controls.Add(this.txtNewCode);
             this.gbNew.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
             this.gbNew.ForeColor = System.Drawing.Color.Tomato;
-            this.gbNew.Location = new System.Drawing.Point(545, 82);
+            this.gbNew.Location = new System.Drawing.Point(545, 60);
             this.gbNew.Name = "gbNew";
-            this.gbNew.Size = new System.Drawing.Size(486, 448);
+            this.gbNew.Size = new System.Drawing.Size(486, 470);
             this.gbNew.TabIndex = 10;
             this.gbNew.TabStop = false;
             this.gbNew.Text = "Nuevo";
@@ -125,7 +125,7 @@
             // txtUserCreated
             // 
             this.txtUserCreated.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.txtUserCreated.Location = new System.Drawing.Point(308, 371);
+            this.txtUserCreated.Location = new System.Drawing.Point(308, 392);
             this.txtUserCreated.Name = "txtUserCreated";
             this.txtUserCreated.Size = new System.Drawing.Size(172, 24);
             this.txtUserCreated.TabIndex = 22;
@@ -135,7 +135,7 @@
             this.lblUserCreated.AutoSize = true;
             this.lblUserCreated.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lblUserCreated.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.lblUserCreated.Location = new System.Drawing.Point(305, 351);
+            this.lblUserCreated.Location = new System.Drawing.Point(305, 372);
             this.lblUserCreated.Name = "lblUserCreated";
             this.lblUserCreated.Size = new System.Drawing.Size(124, 18);
             this.lblUserCreated.TabIndex = 21;
@@ -146,7 +146,7 @@
             this.lblDateCreated.AutoSize = true;
             this.lblDateCreated.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lblDateCreated.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.lblDateCreated.Location = new System.Drawing.Point(305, 398);
+            this.lblDateCreated.Location = new System.Drawing.Point(305, 419);
             this.lblDateCreated.Name = "lblDateCreated";
             this.lblDateCreated.Size = new System.Drawing.Size(113, 18);
             this.lblDateCreated.TabIndex = 20;
@@ -281,11 +281,11 @@
             // dgvArticles
             // 
             this.dgvArticles.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvArticles.Location = new System.Drawing.Point(14, 187);
+            this.dgvArticles.Location = new System.Drawing.Point(14, 164);
             this.dgvArticles.Name = "dgvArticles";
             this.dgvArticles.RowHeadersWidth = 51;
             this.dgvArticles.RowTemplate.Height = 24;
-            this.dgvArticles.Size = new System.Drawing.Size(525, 343);
+            this.dgvArticles.Size = new System.Drawing.Size(525, 366);
             this.dgvArticles.TabIndex = 7;
             this.dgvArticles.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvArticles_CellClick_1);
             this.dgvArticles.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvArticles_CellDoubleClick);
@@ -299,7 +299,7 @@
             this.groupBox1.Controls.Add(this.txtCode);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
             this.groupBox1.ForeColor = System.Drawing.Color.Tomato;
-            this.groupBox1.Location = new System.Drawing.Point(14, 82);
+            this.groupBox1.Location = new System.Drawing.Point(14, 60);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(525, 98);
             this.groupBox1.TabIndex = 0;
@@ -369,7 +369,7 @@
             this.panel1.Controls.Add(this.btnSave);
             this.panel1.Controls.Add(this.btnDelete);
             this.panel1.Controls.Add(this.btnNew);
-            this.panel1.Location = new System.Drawing.Point(14, 11);
+            this.panel1.Location = new System.Drawing.Point(14, 1);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1017, 60);
             this.panel1.TabIndex = 6;
@@ -467,7 +467,7 @@
             // txtDateCreated
             // 
             this.txtDateCreated.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.txtDateCreated.Location = new System.Drawing.Point(308, 418);
+            this.txtDateCreated.Location = new System.Drawing.Point(308, 439);
             this.txtDateCreated.Name = "txtDateCreated";
             this.txtDateCreated.Size = new System.Drawing.Size(172, 24);
             this.txtDateCreated.TabIndex = 23;
